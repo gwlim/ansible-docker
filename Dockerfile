@@ -6,6 +6,7 @@ RUN apk add --no-cache \
     bash \
     openssh-client sshpass \
     curl \
+    vim \
     py3-pip
 
 RUN python3 -m pip install \
@@ -17,9 +18,11 @@ RUN python3 -m pip install \
 RUN ansible-galaxy collection install -p /root/.ansible/collections/ansible_collections \
     vmware.vmware \
     community.vmware && \
+    printf "set nocompatible\nset number\n" >> ~/.vimrc \
     su - ansible -c "ansible-galaxy collection install -p /home/ansible/.ansible/collections/ansible_collections \
     vmware.vmware \
-    community.vmware"
+    community.vmware" && \
+    su - ansible -c "printf 'set nocompatible\nset number\n' >> ~/.vimrc"
 
 COPY entrypoint.sh /
 
